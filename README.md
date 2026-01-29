@@ -9,18 +9,17 @@ A privacy-focused, local AI-powered test case generator that runs offline using 
 The system follows a simple client-server architecture with a local inference engine.
 
 ```mermaid
-graph TD
-    User[User] -->|Inputs Requirement| Frontend[Frontend (React/Vite)]
-    Frontend -->|POST /api/generate| Backend[Backend (Node.js/Express)]
-    
-    subgraph Local Environment
-        Backend -->|JSON Payload| LM_Studio[LM Studio Server]
-        LM_Studio -->|Inference (Llama/Mistral)| LM_Studio
-        LM_Studio -->|Test Cases (JSON)| Backend
-    end
-    
-    Backend -->|Formatted Data| Frontend
-    Frontend -->|Displays Table| User
+flowchart LR
+    UI[Frontend<br/>(React + Vite)]
+    API[Backend API]
+    LLM[Local Inference Engine]
+
+    UI --> API
+    API --> LLM
+    LLM --> API
+    API --> UI
+
+
 ```
 
 ### Components
